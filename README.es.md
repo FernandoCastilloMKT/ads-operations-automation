@@ -2,17 +2,33 @@
 
 [English](README.md) | **Español**
 
-Proyecto de automatizacion SEM que sustituye de forma parcial y dirigida los
-queries diarios de Supermetrics por integraciones directas con Google Ads,
-Microsoft Advertising, Google Sheets y Google Calendar.
+**Edición pública de un sistema privado de automatización SEM más amplio.**
+Muestra cómo las integraciones directas sustituyen algunas consultas diarias
+de Supermetrics y mantienen al día los informes de gasto y las fichas de
+cliente. Aquí se publica una selección de código y reglas; los datos de
+clientes, las credenciales, la configuración de despliegue y la infraestructura
+real quedan en privado. No es una guía de instalación en producción.
 
-Este repositorio es una demostracion publica y anonimizada de la arquitectura.
-No esta conectado a la infraestructura de produccion, no contiene credenciales
-y no puede acceder a cuentas publicitarias ni hojas reales.
+### Por Dónde Empezar
 
-Todas las integraciones publicadas con plataformas publicitarias son de solo
-lectura. La modificacion de campanas, presupuestos, anuncios o cuentas queda
-deliberadamente fuera del alcance de esta demostracion.
+- **Entender la arquitectura.** Sigue la [guía de arquitectura](docs/ARCHITECTURE.es.md)
+  desde un botón en la hoja o un activador programado hasta GitHub Actions,
+  Python, las API publicitarias y la actualización de Google Sheets.
+- **Evaluar las decisiones técnicas.** Empieza por los casos de abajo y los
+  [límites de fiabilidad](docs/RELIABILITY.md). Explican qué se protege si
+  falta un dato, falla una escritura o se reintenta una operación.
+
+| Riesgo operativo | Decisión de diseño | Dónde verlo |
+| --- | --- | --- |
+| Desaparece una cuenta o falta una pestaña diaria | Si se pierde acceso a la cuenta, se conserva lo registrado. Si falta la pestaña de origen, se detiene el proceso antes de sustituir el importe mensual. | [Actualización de consumos](scripts/actualizar_consumos.py) |
+| Se reintenta una renovación tras perder la respuesta | Se escriben la fecha, el presupuesto que corresponda arrastrar y la marca de renovación en un único lote. Antes de renovar de nuevo se comprueba esa marca. | [Límites de fiabilidad](docs/RELIABILITY.md) |
+| Hay que añadir filas de campañas sin alterar el diseño manual | Se actualizan los bloques de informes sin cambiar la altura de las filas ni el ancho de las columnas existentes. | [Actualización de fichas SEM](scripts/actualizar_fichas_sem.py) |
+
+Las integraciones publicitarias solo leen datos. Las rutinas de hojas están
+diseñadas para escribir en Sheets si se configuran. Los workflows operativos
+no se ejecutan y las comprobaciones aisladas no verifican el acceso real a los
+proveedores ni los horarios de producción. El modo `dry-run` de consumos
+no garantiza que no haya escrituras.
 
 ## El Problema Que Resuelve
 

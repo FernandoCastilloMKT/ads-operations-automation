@@ -2,16 +2,31 @@
 
 **English** | [Español](README.es.md)
 
-A SEM automation project that replaces selected daily Supermetrics queries
-with direct integrations for Google Ads, Microsoft Advertising, Google Sheets
-and Google Calendar.
+**Public edition of a broader, privately maintained SEM automation system.**
+It shows how direct integrations replace selected daily Supermetrics queries
+and keep spend reports and client workbooks up to date. The code and rules
+are published selectively; client data, credentials, deployment settings and
+live infrastructure remain private. This is not a production installation guide.
 
-This repository is a public, sanitized showcase of the architecture. It is not
-connected to production infrastructure, contains no credentials and cannot
-access real advertising accounts or spreadsheets.
+### Start Here
 
-All published advertising integrations are read-only. Campaign, budget, ad and
-account mutations are deliberately outside the scope of this showcase.
+- **Understand the architecture.** Follow the [architecture guide](docs/ARCHITECTURE.md)
+  from a spreadsheet button or scheduled trigger to GitHub Actions, Python,
+  the advertising APIs and the resulting Google Sheets update.
+- **Evaluate the engineering decisions.** Start with the cases below and the
+  [reliability boundaries](docs/RELIABILITY.md). They explain what is protected
+  when a data source is missing, a write fails or an operation is retried.
+
+| Operational risk | Design decision | Where to look |
+| --- | --- | --- |
+| An account disappears or a daily worksheet is missing | Preserve recorded spend when access is lost; stop rather than replace the monthly amount when the source sheet is missing. | [Spend refresh](scripts/actualizar_consumos.py) |
+| A monthly renewal is retried after a lost response | Write the date, any carried budget and the renewal marker in one batch; check the marker before renewing again. | [Reliability boundaries](docs/RELIABILITY.md) |
+| A report needs a new campaign row, but operators control the sheet layout | Update the reporting blocks without resizing existing rows or columns. | [SEM workbook update](scripts/actualizar_fichas_sem.py) |
+
+The advertising integrations read campaign data; the workbook routines are
+designed to write to Sheets when configured. The operational workflow examples are inert,
+and isolated checks do not verify live provider access or production schedules.
+The spend script's dry-run flag is not a guarantee of zero writes.
 
 ## The Problem
 
