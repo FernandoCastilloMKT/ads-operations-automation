@@ -8,6 +8,25 @@ and keep spend reports and client workbooks up to date. The code and rules
 are published selectively; client data, credentials, deployment settings and
 live infrastructure remain private. This is not a production installation guide.
 
+### What The Private Workspace Supports
+
+I use Codex as a single point of entry for day-to-day paid media operations.
+The private workspace combines advertising APIs (Google Ads, Microsoft
+Advertising and Meta Ads), Google Workspace (Sheets, Drive, Gmail and
+Calendar), Apps Script, Python and GitHub Actions.
+
+- **Monitor and analyze:** review spend, campaign performance and tracking;
+  investigate discrepancies or failed updates.
+- **Plan and manage campaigns:** use account data to prepare campaign
+  structures and ad copy, and verify changes after they go live. Where
+  permissions allow, I can create or edit campaigns in Google Ads after
+  explicitly approving the specific action.
+- **Automate recurring work:** refresh reports and client workbooks, send
+  alerts and keep backups without starting each task by hand.
+
+Automatic jobs do not modify ads or campaigns. Live changes are separate,
+manual operations; this public repository does not include that access.
+
 ### Start Here
 
 - **Understand the architecture.** Follow the [architecture guide](docs/ARCHITECTURE.md)

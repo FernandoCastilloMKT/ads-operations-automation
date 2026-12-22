@@ -9,6 +9,27 @@ cliente. Aquí se publica una selección de código y reglas; los datos de
 clientes, las credenciales, la configuración de despliegue y la infraestructura
 real quedan en privado. No es una guía de instalación en producción.
 
+### Qué Permite El Entorno Privado
+
+Uso Codex como punto de entrada para la operativa diaria de publicidad digital.
+El entorno privado combina APIs publicitarias (Google Ads, Microsoft Advertising
+y Meta Ads), Google Workspace (Sheets, Drive, Gmail y Calendar), Apps Script,
+Python y GitHub Actions.
+
+- **Control y análisis:** reviso gasto, rendimiento y medición, e investigo
+  discrepancias o fallos de actualización.
+- **Creación y gestión de campañas:** preparo estructuras y textos con datos
+  de la cuenta y compruebo los cambios tras publicarlos. Cuando los permisos
+  lo permiten, puedo crear o editar campañas en Google Ads tras autorizar
+  expresamente la acción concreta.
+- **Automatización de tareas recurrentes:** actualizo informes y fichas de
+  clientes, envío avisos y mantengo copias de seguridad sin lanzar cada
+  tarea a mano.
+
+Las tareas automáticas no modifican anuncios ni campañas. Los cambios en
+cuentas reales son operaciones manuales aparte; este repositorio público
+no incluye ese acceso.
+
 ### Por Dónde Empezar
 
 - **Entender la arquitectura.** Sigue la [guía de arquitectura](docs/ARCHITECTURE.es.md)
